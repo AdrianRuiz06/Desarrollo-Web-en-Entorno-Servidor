@@ -8,7 +8,7 @@ TODAS LAS PETICIONES DEL USUARIO
 // Recibimos las peticiones de los usuarios recogiendo las variables get
 // cp,`rpbamos el valor de la variable get "opcion" y, en funcion
 // de su valor, redirigimos o cargamos el controlador.
-if ($_SERVER["REQUEST_METHOD"] === "GET")
+if ($_SERVER["REQUEST_METHOD"] === "GET" || $_SERVER["REQUEST_METHOD"] === "POST")
 {
     if(isset($_GET["opcion"]))
     {

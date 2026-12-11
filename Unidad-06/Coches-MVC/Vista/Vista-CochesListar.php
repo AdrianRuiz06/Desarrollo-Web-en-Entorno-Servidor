@@ -5,6 +5,11 @@
         <title>Paginación</title>
     </head>
     <body>
+        <p>
+            <a href="?opcion=insertar">Insertar</a> |
+            <a href="?opcion=modificar">Modificar</a> |
+            <a href="?opcion=borrar">Borrar</a>
+        </p>
         <table style="border: 1px solid black;">
             <tr style="border: 1px solid black;">
                 <th style="border: 1px solid black;">ID</th>

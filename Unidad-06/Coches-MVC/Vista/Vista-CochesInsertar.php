@@ -5,7 +5,7 @@
         <title>Formulario de alta de coches</title>
     </head>
     <body>
-        <form action="?opcion=insertar" method="get">
+        <form action="?opcion=insertar" method="post">
             <?php
             if(isset($errorCoche) && $errorCoche):
             ?>

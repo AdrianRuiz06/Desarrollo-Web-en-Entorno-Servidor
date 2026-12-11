@@ -2,24 +2,41 @@
 // Incluimos la biblioteca de funciones
 require_once("Coches-MVC/Modelo/Modelo-Coches.inc.php");
 
-$mensaje = "";
-
-if(isset($_POST["enviar"]))
+if($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["formActualizarCoche"]))
 {
-    if(isset($_POST["id"]) && !empty($_POST["id"]) && isset($_POST["coche"]) && !empty($_POST["coche"]))
+    if(isset($_POST["id"]) && !empty($_POST["id"]))
     {
         $id = $_POST["id"];
-        $coche = $_POST["coche"];
-
-        if(actualizarCoche($id, $coche) > 0)
-            $mensaje = "Coche $id modificado correctamente";
-        else
-            $mensaje = "No se ha modificado nada: el ID no existe o el nombre es el mismo";
     }
     else
-        $mensaje = "Debes indicar el ID y el nuevo nombre";
+    {
+        $errorId = true;
+    }
+
+    if(isset($_POST["coche"]) && !empty($_POST["coche"]))
+    {
+        $coche = $_POST["coche"];
+    }
+    else
+    {
+        $errorCoche = true;
+    }
+
+    // Si todos los datos son correctos...
+    if(!isset($errorId) && !isset($errorCoche))
+    {
+        if(actualizarCoche($id, $coche) > 0)
+        {
+            header("Location:index.php?opcion=consultar");
+            exit();
+        }
+        else
+        {
+            $errorNoExiste = true;
+        }
+    }
 }
 
 // Incluir la vista
-include_once("Coches-MVC/Vista/Vista-CochesModificar.php");
+include_once("Coches-MVC/Vista/Vista-CochesActualizar.php");
 ?>
